@@ -210,3 +210,20 @@ h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
 
 @media (max-width:700px){.art-cols{flex-direction:column}}
 .art-cols img{display:block;backface-visibility:hidden;will-change:transform}
+
+/* coil beside hair care title */
+.title-with-coil{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .45em}
+.title-coil{display:inline-block;width:clamp(120px,16vw,190px);line-height:0}
+.title-coil svg{width:100%;height:auto;overflow:visible}
+.title-coil path{stroke-dasharray:1;stroke-dashoffset:1;animation:coilDraw 1.6s cubic-bezier(.45,0,.2,1) .35s forwards}
+@keyframes coilDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.title-coil path{animation:none;stroke-dashoffset:0}}
+/* faint line under nav */
+body{overflow-x:clip}
+.site-header{position:relative}
+.site-header::after{content:"";position:absolute;left:50%;bottom:0;width:100vw;height:1px;transform:translateX(-50%);background:#e2e5f3}
+
+.sketch-fig{margin:28px 0 40px}
+.sketch-fig img{width:100%;height:auto;display:block;border:1px solid #e2e5f3;border-radius:14px;background:#fff}
+.sketch-fig figcaption{margin-top:10px;font-size:14px;color:#5b5b66}
+.sketch-fig{width:min(1100px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
