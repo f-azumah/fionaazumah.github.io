@@ -141,8 +141,9 @@ h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
 }
 
 /* added: real images */
-.art-cols{columns:3 280px;column-gap:20px}
-.art-cols figure{margin:0 0 20px;break-inside:avoid}
+.art-cols{display:flex;gap:20px;align-items:flex-start}
+.art-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.art-cols figure{margin:0}
 .art-cols img{width:100%;height:auto;border-radius:12px}
 .analysis{margin:0 0 56px}
 .analysis img{width:100%;height:auto;border-radius:16px;background:#fff;border:1px solid #e2e2e8}
@@ -206,3 +207,6 @@ h1,h2,h3,.display{font-family:'Bricolage Grotesque',sans-serif;font-weight:700}
   .hero{grid-template-columns:minmax(0,1fr);gap:16px}
   .brush-art{max-width:300px;margin:0 0 0 auto}
 }
+
+@media (max-width:700px){.art-cols{flex-direction:column}}
+.art-cols img{display:block;backface-visibility:hidden;will-change:transform}
