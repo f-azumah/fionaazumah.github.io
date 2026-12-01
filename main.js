@@ -20,3 +20,14 @@
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   targets.forEach(function (el) { io.observe(el); });
 })();
+
+// Hero brush: paint once on load, repaint on hover, rest when done.
+(function(){
+  var art=document.querySelector('.brush-art'); if(!art) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){art.classList.add('done');return;}
+  function play(){ art.classList.remove('play','done'); void art.offsetWidth; art.classList.add('play'); }
+  art.addEventListener('animationend',function(e){ if(e.animationName==='paintFA'){ art.classList.remove('play'); art.classList.add('done'); }});
+  art.addEventListener('mouseenter',function(){ if(!art.classList.contains('play')) play(); });
+  setTimeout(play,400);
+})();
